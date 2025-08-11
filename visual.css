@@ -1,0 +1,120 @@
+:root{
+  --c-primary:#217b97;
+  --c-accent:#169bc9;
+  --c-muted:#7b9da4;
+  --c-bg:#eef6f4;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--c-bg);color:#27444a;font-family:"Noto Sans TC",system-ui,-apple-system,Arial,sans-serif}
+
+/* Header */
+.header{background:#f9fdfc;border-bottom:2px solid #e2e9e7;box-shadow:0 2px 8px #bdd8db33}
+.header-link{display:flex;align-items:center;padding:18px 24px;text-decoration:none}
+.header-logo{height:58px;margin-right:14px}
+.header-title h1{margin:0;color:#116875;font-size:24px;letter-spacing:1.5px}
+.header-title p{margin:0;color:#549c9f}
+
+/* Layout */
+.layout{width:min(1200px,92vw);margin:26px auto 40px;display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:start}
+.content{display:flex;flex-direction:column;gap:22px}
+
+/* Sidebar */
+.sidebar{position:sticky;top:18px;background:#fff;border-radius:14px;box-shadow:0 6px 24px #7ccedb22,0 1px 0 0 #bee6e4;overflow:hidden}
+.side-title{padding:14px 18px;font-weight:800;color:var(--c-primary);border-bottom:1px dashed #e8f0ef;background:#f9fdfc}
+.side-nav{list-style:none;margin:0;padding:10px;display:flex;flex-direction:column;gap:6px}
+.side-nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#246673;text-decoration:none;font-weight:700}
+.side-nav a.active,.side-nav a:hover{background:#eaf7f7;color:var(--c-accent)}
+
+/* Card & Form */
+.card{background:#fff;border-radius:18px;box-shadow:0 6px 28px #7ccedb26,0 1px 0 0 #bee6e4;padding:22px 24px}
+.card h2{margin:0 0 14px;color:var(--c-primary);letter-spacing:1.5px;font-weight:800;display:flex;align-items:center;gap:8px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:10px 0 14px}
+.form-item{display:flex;flex-direction:column;gap:6px}
+.form-item.col-2{grid-column:1/-1}
+.form-item label{font-weight:700;color:#2a5b64}
+.form-item input,.form-item select{
+  background:#f7fbfb;border:1px solid #d8eaea;border-radius:10px;padding:10px 12px;font-size:14px;color:#2c4d55
+}
+.form-item input:focus,.form-item select:focus{outline:none;border-color:#9ad9e4;box-shadow:0 0 0 3px #85d9ee33}
+.form-actions{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+.btn{background:#eef7f8;border:1px solid #cfe5e5;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:700;color:#2a6b7b}
+.btn:hover{background:#e4f6f8}
+.btn-primary{background:var(--c-accent);color:#fff;border-color:var(--c-accent)}
+.btn-danger{background:#e55b5b;color:#fff;border:1px solid #e55b5b}
+.btn-danger:disabled{opacity:.5;cursor:not-allowed}
+
+/* Table */
+.table-wrap{overflow:auto;border-radius:12px;border:1px solid #e5efee;background:#fff}
+.table{width:100%;border-collapse:collapse;font-size:14px}
+.table th,.table td{padding:12px 12px;border-bottom:1px dashed #e8f0ef;vertical-align:middle}
+.table th{color:#2a5b64;text-align:left;background:#f9fdfc}
+.table tr:last-child td{border-bottom:none}
+.table td img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #e2eceb}
+
+/* 工具列：查詢 + 每頁（同一行，搜尋在左）— 使用 Grid 強制兩欄 */
+.list-toolbar{
+  display:grid !important;
+  grid-template-columns: 300px 1fr; /* 左：搜尋固定 300px；右：每頁+批刪 */
+  align-items:center;
+  gap:12px;
+  margin:10px 0 8px;
+  width:100%;
+}
+/* 搜尋固定左側欄位 */
+.list-toolbar .ann-search{
+  width:100% !important;
+  max-width:100%;
+  background:#f7fbfb;
+  border:1px solid #d8eaea;
+  border-radius:10px;
+  padding:10px 12px;
+  font-size:14px;
+  color:#2c4d55;
+  flex:0 0 auto !important;
+}
+/* 右側：每頁 + 批次刪除 */
+.list-toolbar .toolbar-right{
+  display:flex !important;
+  justify-content:flex-start;
+  align-items:center;
+  gap:8px;
+  white-space:nowrap;
+}
+
+/* 分頁 */
+.pagination{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px}
+.pg-info{color:#2a5b64}
+
+/* ---- Modal ---- */
+.modal{position:fixed;inset:0;display:none;z-index:3000}
+.modal[aria-hidden="false"]{display:block}
+.modal__backdrop{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.modal__dialog{
+  position:relative;background:#fff;width:min(920px,92vw);
+  margin:6vh auto 0;border-radius:16px;box-shadow:0 12px 40px #00000030;
+  padding:18px 20px 14px;
+}
+.modal__close{
+  position:absolute;right:14px;top:10px;width:36px;height:36px;
+  border-radius:50%;border:1px solid #e5eeee;background:#f6fbfc;cursor:pointer;
+  font-size:20px;line-height:1;
+}
+.modal__title{margin:0 0 8px;color:#217b97}
+.modal__meta{color:#7b9da4;font-size:14px;margin-bottom:10px}
+.modal__body{
+  border:1px solid #e5efee;background:#fdfefe;border-radius:10px;
+  padding:14px;max-height:65vh;overflow:auto;
+}
+.modal__footer{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+
+/* RWD */
+@media (max-width:1000px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static}
+  .form-grid{grid-template-columns:1fr}
+}
+
+/* 手機：工具列改為上下兩排（搜尋在上） */
+@media (max-width:800px){
+  .list-toolbar{grid-template-columns:1fr}
+}

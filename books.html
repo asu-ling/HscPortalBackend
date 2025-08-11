@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>後台管理｜焦點新書</title>
+  <link rel="stylesheet" href="focus.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <a href="#" class="header-link">
+      <img src="Header.png" class="header-logo" alt="新生醫專校徽" />
+      <div class="header-title">
+        <h1>圖書館後台管理</h1>
+        <p>HSC Library Admin Console</p>
+      </div>
+    </a>
+  </header>
+
+  <main class="layout">
+    <!-- 左側導覽 -->
+    <aside class="sidebar">
+      <div class="side-title">功能選單</div>
+      <ul class="side-nav">
+        <li><a href="index.html">📢 公告管理</a></li>
+        <li><a href="visual.html">🖼️ 輪播大圖管理</a></li>
+
+        <!-- 書單管理（可展開子選單） -->
+        <li class="has-sub">
+          <a href="#" class="submenu-toggle" role="button" aria-expanded="false" aria-controls="submenu-books">📚 書單管理</a>
+          <ul class="side-sub" id="submenu-books">
+            <li><a href="focus.html" class="active">焦點新書</a></li>
+            <li><a href="topic.html">主題書單</a></li>
+          </ul>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- 右側內容 -->
+    <section class="content">
+      <section class="card">
+        <div class="card-head">
+          <h2>📚 焦點新書</h2>
+          <div class="tab-hint">本頁僅管理「焦點新書」。</div>
+        </div>
+
+        <!-- 表單 -->
+        <form id="book-form" class="form-grid" autocomplete="off">
+          <div class="form-item">
+            <label for="book-title">書名</label>
+            <input id="book-title" type="text" placeholder="請輸入書名" required />
+          </div>
+
+          <div class="form-item">
+            <label for="book-author">作者</label>
+            <input id="book-author" type="text" placeholder="請輸入作者" />
+          </div>
+
+          <div class="form-item">
+            <label for="book-year">出版年</label>
+            <input id="book-year" type="number" inputmode="numeric" placeholder="例如：2024" min="1800" max="2100" />
+          </div>
+
+          <div class="form-item">
+            <label for="book-publisher">出版社</label>
+            <input id="book-publisher" type="text" placeholder="請輸入出版社" />
+          </div>
+
+          <div class="form-item">
+            <label for="book-callno">索書號</label>
+            <input id="book-callno" type="text" placeholder="請輸入索書號" />
+          </div>
+
+          <div class="form-item">
+            <label for="book-location">館藏地</label>
+            <input id="book-location" type="text" placeholder="請輸入館藏地" />
+          </div>
+
+          <div class="form-item">
+            <label for="book-barcode">條碼號</label>
+            <input id="book-barcode" type="text" placeholder="請輸入條碼號" />
+          </div>
+
+          <div class="form-item">
+            <label for="book-cover">封面圖片網址（可留空）</label>
+            <input id="book-cover" type="url" placeholder="https://.../cover.jpg" />
+          </div>
+
+          <div class="form-item">
+            <label for="book-file">上傳封面圖片（可選）</label>
+            <input id="book-file" type="file" accept="image/*" />
+            <small style="color:#7b9da4;">若同時提供網址與上傳圖片，將優先使用「上傳圖片」。上傳的圖片會自動壓縮存於本機（localStorage）。</small>
+          </div>
+
+          <div class="form-actions">
+            <button id="btn-add" type="submit" class="btn btn-primary">新增書籍</button>
+            <button id="btn-clear" type="button" class="btn">清空欄位</button>
+          </div>
+        </form>
+
+        <!-- 工具列：查詢 + 每頁 + 批次刪除 -->
+        <div class="list-toolbar">
+          <input id="search" class="ann-search" type="search" placeholder="請輸入關鍵字（書名 / 作者 / 出版社 / 索書號 / 館藏地 / 條碼 / 出版年）…" />
+          <div class="toolbar-right">
+            <label>每頁</label>
+            <select id="page-size">
+              <option>10</option><option selected>20</option><option>30</option><option>50</option>
+            </select>
+            <button id="batch-del" class="btn btn-danger" disabled>批次刪除</button>
+          </div>
+        </div>
+
+        <!-- 清單 -->
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th style="width:46px;"><input type="checkbox" id="check-all" /></th>
+                <th>封面</th>
+                <th>書名</th>
+                <th>作者</th>
+                <th>出版年</th>
+                <th>出版社</th>
+                <th>索書號</th>
+                <th>館藏地</th>
+                <th>條碼號</th>
+                <th style="width:160px;">操作</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- 分頁 -->
+        <div class="pagination">
+          <button id="pg-first" class="btn" type="button">« 第一頁</button>
+          <button id="pg-prev" class="btn" type="button">‹ 上一頁</button>
+          <span id="pg-info" class="pg-info">第 1 / 1 頁（共 0 筆）</span>
+          <button id="pg-next" class="btn" type="button">下一頁 ›</button>
+          <button id="pg-last" class="btn" type="button">最後頁 »</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- 子選單互動 -->
+  <script>
+    const toggles = document.querySelectorAll('.side-nav .submenu-toggle');
+    function toggleSubmenu(a, forceOpen = null){
+      const li = a.closest('.has-sub');
+      const open = forceOpen ?? !li.classList.contains('open');
+      document.querySelectorAll('.side-nav .has-sub').forEach(x=>{
+        if (x !== li) {
+          x.classList.remove('open');
+          const btn = x.querySelector('.submenu-toggle');
+          if (btn) btn.setAttribute('aria-expanded','false');
+        }
+      });
+      li.classList.toggle('open', open);
+      a.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    toggles.forEach(a=>{
+      a.addEventListener('click', (e)=>{ e.preventDefault(); toggleSubmenu(a); });
+      a.addEventListener('keydown', (e)=>{
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleSubmenu(a); }
+      });
+    });
+    (function(){
+      const activeSub = document.querySelector('.side-sub a.active');
+      const p = activeSub?.closest('.has-sub');
+      const btn = p?.querySelector('.submenu-toggle');
+      if (p && btn){ p.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
+    })();
+  </script>
+
+  <script src="focus.js"></script>
+</body>
+</html>

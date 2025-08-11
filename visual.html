@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>後台管理｜輪播大圖管理</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+  <link rel="stylesheet" href="visual.css"/>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <a href="visual.html" class="header-link">
+      <img src="Header.png" class="header-logo" alt="新生醫專校徽" />
+      <div class="header-title">
+        <h1>圖書館後台管理</h1>
+        <p>HSC Library Admin Console</p>
+      </div>
+    </a>
+  </header>
+
+  <main class="layout">
+    <!-- 左側導覽 -->
+    <aside class="sidebar">
+      <div class="side-title">功能選單</div>
+      <ul class="side-nav">
+        <li><a href="index.html">📢 公告管理</a></li>
+        <li><a href="visual.html" class="active">🖼️ 輪播大圖管理</a></li>
+        <li><a href="books.html">📚 書單管理</a></li>
+      </ul>
+    </aside>
+
+    <!-- 右側內容 -->
+    <section class="content">
+      <section class="card">
+        <h2>🖼️ 輪播大圖管理</h2>
+
+        <!-- 表單 -->
+        <form id="form-slide" class="form-grid" autocomplete="off">
+          <div class="form-item">
+            <label for="slide-title">標題</label>
+            <input id="slide-title" type="text" placeholder="請輸入標題" required />
+          </div>
+
+          <div class="form-item">
+            <label for="slide-order">排序（數字越小越前）</label>
+            <input id="slide-order" type="number" inputmode="numeric" placeholder="例：1、2、3…" />
+          </div>
+
+          <div class="form-item">
+            <label for="slide-start">上架日期</label>
+            <input id="slide-start" type="date" />
+          </div>
+
+          <div class="form-item">
+            <label for="slide-end">下架日期</label>
+            <input id="slide-end" type="date" />
+          </div>
+
+          <div class="form-item col-2">
+            <label for="slide-file">圖片檔</label>
+            <input id="slide-file" type="file" accept="image/*" />
+          </div>
+
+          <div class="form-item col-2">
+            <label for="slide-caption">圖片說明（顯示在圖片底部）</label>
+            <input id="slide-caption" type="text" placeholder="例如：閱讀推廣月活動" />
+          </div>
+
+          <div class="form-item col-2">
+            <label for="slide-owner">建立者</label>
+            <input id="slide-owner" type="text" placeholder="（可留空）" />
+          </div>
+
+          <div class="form-actions">
+            <button id="slide-add" type="button" class="btn btn-primary">新增圖片</button>
+            <button id="slide-clear" type="button" class="btn">清空欄位</button>
+          </div>
+        </form>
+
+        <!-- 工具列：查詢 + 每頁 + 批次刪除（同一行） -->
+        <div class="list-toolbar">
+          <input id="slide-search" class="ann-search" type="search" placeholder="請輸入標題關鍵字查詢…" />
+          <div class="toolbar-right">
+            <label class="inline">每頁</label>
+            <select id="page-size" class="inline">
+              <option>10</option><option selected>20</option><option>30</option><option>50</option>
+            </select>
+            <button id="slide-batch-del" class="btn btn-danger" disabled>批次刪除</button>
+          </div>
+        </div>
+
+        <!-- 清單 -->
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th style="width:46px;"><input type="checkbox" id="slide-check-all" /></th>
+                <th>標題</th>
+                <th style="width:110px;">輪播圖檔</th>
+                <th style="width:80px;">排序</th>
+                <th style="width:120px;">上架</th>
+                <th style="width:120px;">下架</th>
+                <th style="width:100px;">建立者</th>
+                <th style="width:160px;">異動紀錄</th>
+                <th style="width:160px;">操作</th>
+              </tr>
+            </thead>
+            <tbody id="slide-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- 分頁 -->
+        <div class="pagination">
+          <button id="pg-first" class="btn" type="button">« 第一頁</button>
+          <button id="pg-prev" class="btn" type="button">‹ 上一頁</button>
+          <span id="pg-info" class="pg-info">第 1 / 1 頁（共 0 筆）</span>
+          <button id="pg-next" class="btn" type="button">下一頁 ›</button>
+          <button id="pg-last" class="btn" type="button">最後頁 »</button>
+        </div>
+
+        <!-- 即時預覽（顯示當前頁面的資料，不過過期日） -->
+        <!-- <div class="preview">
+          <div class="preview-title">即時預覽（顯示目前頁面資料）</div>
+          <div class="swiper-container visual-swiper">
+            <div class="swiper-wrapper" id="visual-wrapper"></div>
+             移除左右箭頭 -->
+
+      </section>
+    </section>
+  </main>
+
+  <!-- 審查（預覽）Modal -->
+<div class="modal" id="slide-modal" aria-hidden="true">
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="slide-modal-title">
+    <button class="modal__close" data-close>&times;</button>
+    <h3 id="slide-modal-title" class="modal__title">輪播審查</h3>
+    <div id="slide-modal-meta" class="modal__meta"></div>
+    <div id="slide-modal-content" class="modal__body"></div>
+    <div class="modal__footer">
+      <button class="btn" data-close>關閉</button>
+    </div>
+  </div>
+</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="visual.js"></script>
+</body>
+</html>
